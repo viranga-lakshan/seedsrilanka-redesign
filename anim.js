@@ -197,10 +197,10 @@
       gsap.to(cap, { y: -18 * cur, duration: .7, ease: 'power3.inOut' }, 0);
       gsap.to(cap.children, { opacity: function (k) { return k === cur ? 1 : .0; }, duration: .5 });
     }
-    var reel = gsap.timeline({ repeat: -1, delay: 1.2 }); reel.to({}, { duration: D }); reel.call(step);
+    var heroOn = true;   /* plain timer: cannot get stuck paused on iOS / in-app browsers */
+    (function loop() { setTimeout(function () { if (heroOn && !document.hidden) step(); loop(); }, D * 1000); })();
     gsap.set(cap.children, { opacity: function (k) { return k === 0 ? 1 : 0; } });
-    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onToggle: function (s) { s.isActive ? reel.play() : reel.pause(); } });
-    document.addEventListener('visibilitychange', function () { document.hidden ? reel.pause() : reel.play(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { heroOn = e[0].isIntersecting; }, { threshold: 0 }).observe($('.hero'));
     if (fine) {      /* pointer parallax with a little 3D tilt */
       var hero = $('.hero'), bg = $('.hero-bg');
       var bx = gsap.quickTo(bg, 'x', { duration: .9, ease: 'power3.out' }), by = gsap.quickTo(bg, 'y', { duration: .9, ease: 'power3.out' });
