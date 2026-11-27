@@ -34,11 +34,16 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-bg">
-    <picture>
+    <picture class="hr on">
       <source media="(max-width:700px)" srcset="img/garden.webp">
       <img src="img/bar.webp" alt="The Seed coffee bar in red marble and teak, with a latte on the counter" width="1800" height="1200" fetchpriority="high">
     </picture>
+    <picture class="hr"><img src="img/facade.webp" alt="The heritage building with its terracotta roof and glass front" width="1800" height="1199" decoding="async"></picture>
+    <picture class="hr"><img src="img/dining.webp" alt="Tables and cushioned banquettes under shade sails" width="1400" height="933" decoding="async"></picture>
+    <picture class="hr"><img src="img/entrance2.webp" alt="The Seed entrance with white columns, a shuttered window and a sign" width="1362" height="906" decoding="async"></picture>
   </div>
+  <div class="hero-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="hero-cap" aria-hidden="true"><span>Coffee bar</span><span>Heritage facade</span><span>Dining room</span><span>The entrance</span></p>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <p class="eyebrow">Nº 60 · Horton Place · Colombo 07</p>
@@ -48,6 +53,7 @@
       <a class="btn" href="#menu">See the menu</a>
       <a class="btn btn-ghost" href="#visit">Open daily 7am – 7pm</a>
     </div>
+    <div class="hero-chips"><span class="open-now" id="openNow"><i></i><b>Open daily</b></span><a class="rate-chip" href="https://www.google.com/maps/search/?api=1&query=Seed+Cafe+60+Horton+Place+Colombo" target="_blank" rel="noopener">★ 4.7 on Google Maps</a></div>
   </div>
   <div class="hero-float f1" aria-hidden="true"><img src="img/latte-marble.webp" alt="" width="799" height="1000"></div>
   <div class="hero-float f2" aria-hidden="true"><img src="img/croissant.webp" alt="" width="1000" height="667"></div>
@@ -64,10 +70,21 @@
   <span>All-day brunch</span><i>✦</i><span>Specialty coffee</span><i>✦</i><span>Matcha</span><i>✦</i><span>Tropical garden</span><i>✦</i><span>Heritage house</span><i>✦</i>
 </div></div>
 
+<!-- TRUST -->
+<section class="trust" aria-label="Seed at a glance">
+  <div class="wrap trust-grid">
+    <div class="rv"><b><span class="cnt" data-to="4.7" data-dec="1">4.7</span><sup>★</sup></b><span>Google Maps rating</span></div>
+    <div class="rv"><b><span class="cnt" data-to="2400">2,400</span>+</b><span>Google reviews</span></div>
+    <div class="rv"><b><span class="cnt" data-to="150">150</span>+</b><span>year-old heritage house</span></div>
+    <div class="rv"><b><span class="cnt" data-to="27">27</span>k</b><span>Instagram followers</span></div>
+  </div>
+  <p class="trust-note">Google figures as listed by a public directory in Nov 2026. Check the live listing for current numbers.</p>
+</section>
+
 <!-- INTRO -->
 <section class="intro" id="intro">
   <div class="wrap intro-grid">
-    <h2 class="split big">Slow mornings, <em>bright</em> plates, a garden that breathes.</h2>
+    <h2 class="big fill">Slow mornings, <em>bright</em> plates, a garden that breathes.</h2>
     <div class="intro-copy rv">
       <p>Seed is an all-day brunch and specialty coffee house at No. 60 Horton Place, in the heart of Colombo 07. Eggs folded soft, chilli crab croissants, matcha whisked to order, and coffee pulled on a counter built to make it the centrepiece.</p>
       <p class="stat-row"><span><b>27k</b> followers on Instagram</span><span><b>7am</b> first coffee</span><span><b>150+</b> year-old house</span></p>
@@ -103,6 +120,27 @@
   </div>
 </section>
 
+<!-- THE POUR : real reel from Seed -->
+<section class="pour" id="pour" aria-labelledby="pTitle">
+  <div class="pour-glow" aria-hidden="true"></div>
+  <div class="wrap pour-grid">
+    <div class="pour-copy">
+      <p class="eyebrow">Behind the bar</p>
+      <h2 id="pTitle" class="split big">Poured <em>in front</em> of you.</h2>
+      <p class="rv">Specialty coffee, served all day, every day. Watch a rosetta take shape, straight from Seed's own reel.</p>
+      <ul class="chips rv"><li>Flat white</li><li>Cappuccino</li><li>Cold brew</li><li>Single origin</li></ul>
+      <button class="sound" id="soundBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a9 9 0 0 1 0 12"/></svg><b>Sound off</b></button>
+    </div>
+    <div class="pour-media rv">
+      <div class="pour-frame">
+        <video id="pourVid" muted loop playsinline preload="none" poster="reels/pour-poster.webp" data-src="reels/pour.mp4" aria-label="A barista pouring latte art at Seed"></video>
+        <button class="play-big" id="pourPlay" type="button" aria-label="Play the video"><span></span></button>
+      </div>
+      <span class="pour-tag">From @seedsrilanka</span>
+    </div>
+  </div>
+</section>
+
 <!-- HERITAGE : horizontal pinned track on desktop, swipe row on phones -->
 <section class="heritage" id="heritage" aria-labelledby="hTitle">
   <div class="hz-pin">
@@ -120,6 +158,24 @@
       <figure class="hz-card tall"><img src="img/hall.webp" alt="An arched dark hall opening onto bright tiles" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Old arches, new stories</figcaption></figure>
       <figure class="hz-card"><img src="img/house.webp" alt="White house with a timber balcony and fretwork" width="800" height="1000" loading="lazy" decoding="async"><figcaption>Timber balcony and carved fretwork</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- STEP INSIDE : 3D fly-through (pinned, scrubbed) -->
+<section class="tunnel" id="inside" aria-label="Step inside Seed">
+  <div class="tn-pin">
+    <div class="tn-stage" aria-hidden="false">
+      <figure class="tz" data-x="-.52" data-y="-.12"><img src="img/terrace.webp" alt="Courtyard tables with orange chairs under shade sails" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="tz w" data-x=".5" data-y=".1"><img src="img/entrance2.webp" alt="The Seed entrance" width="1362" height="906" loading="lazy" decoding="async"></figure>
+      <figure class="tz" data-x="-.48" data-y=".12"><img src="img/ceiling1.webp" alt="Hand-painted ceiling" width="901" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="tz w" data-x=".46" data-y="-.1"><img src="img/dining.webp" alt="The dining room" width="1400" height="933" loading="lazy" decoding="async"></figure>
+      <figure class="tz" data-x="-.5" data-y="-.08"><img src="img/garden2.webp" alt="Garden chairs and marble table" width="750" height="1000" loading="lazy" decoding="async"></figure>
+      <figure class="tz" data-x=".5" data-y=".12"><img src="img/corridor.webp" alt="Verandah with patterned tiles" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+      <figure class="tz w" data-x="-.44" data-y=".1"><img src="img/facade.webp" alt="The heritage facade" width="1800" height="1199" loading="lazy" decoding="async"></figure>
+      <figure class="tz" data-x=".48" data-y="-.1"><img src="img/latte-marble.webp" alt="A latte on red marble" width="799" height="1000" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="tn-title"><p class="eyebrow">Step inside</p><h2 class="big">Walk through <em>Horton Place</em>.</h2><span class="hint">Scroll <b>↓</b></span></div>
+    <p class="tn-cap" aria-live="off"><span>Courtyard</span><span>The entrance</span><span>The old ceiling</span><span>Dining room</span><span>Garden</span><span>Verandah</span><span>The house</span><span>First coffee</span></p>
   </div>
 </section>
 
@@ -155,13 +211,54 @@
   </div>
 </section>
 
+<!-- GOOD TO KNOW -->
+<section class="know" aria-label="Good to know">
+  <div class="wrap know-grid">
+    <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-7-6.2-7-10a7 7 0 0 1 14 0c0 3.8-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg><b>Vegan-friendly</b><span>Plant-based dishes, such as the red pepper hummus toast</span></div>
+    <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg><b>Garden seating</b><span>Outdoor tables in a tropical courtyard</span></div>
+    <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8zM17 9h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2"/></svg><b>Brunch all day</b><span>Brunch from 7am, lunch plates from 11am</span></div>
+    <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zM9 8a3 3 0 0 1 6 0"/></svg><b>Takeaway</b><span>Coffee and food to go</span></div>
+  </div>
+  <p class="trust-note">Listed by public directories and Seed's own posts. Confirm details with the cafe.</p>
+</section>
+
 <!-- GALLERY -->
 <section class="gallery" id="gallery" aria-labelledby="gTitle">
   <div class="wrap">
     <p class="eyebrow">The journal</p>
     <h2 id="gTitle" class="split big">Light, tile, <em>steam</em>.</h2>
+    <div class="gfilter" role="group" aria-label="Filter photos"><button class="gf on" data-cat="all">All</button><button class="gf" data-cat="food">Food</button><button class="gf" data-cat="coffee">Coffee</button><button class="gf" data-cat="space">The house</button></div>
   </div>
   <div class="masonry wrap" id="masonry"></div>
+</section>
+
+<!-- INSTAGRAM STRIP -->
+<section class="igs" aria-label="Seed on Instagram">
+  <div class="wrap igs-head"><p class="eyebrow">Follow along</p><a class="ig-link" href="https://www.instagram.com/seedsrilanka/" target="_blank" rel="noopener">@seedsrilanka · 27k followers ↗</a></div>
+  <div class="igs-rows" aria-hidden="true">
+    <div class="igs-row"><div class="igs-track" id="igA"></div></div>
+    <div class="igs-row rev"><div class="igs-track" id="igB"></div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews" aria-labelledby="rTitle">
+  <div class="wrap">
+    <p class="eyebrow">What guests say</p>
+    <h2 id="rTitle" class="split big">Loved by <em>Colombo</em>.</h2>
+    <div class="rev-grid">
+      <div class="rev-score rv">
+        <b class="rev-num">4.7</b>
+        <div class="stars" role="img" aria-label="4.7 out of 5 stars"><i></i><i></i><i></i><i></i><i class="half"></i></div>
+        <p>Google Maps rating from about 2,400 reviews, as listed by a public directory (Nov 2026).</p>
+        <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Seed+Cafe+60+Horton+Place+Colombo" target="_blank" rel="noopener">Read the reviews on Google ↗</a>
+      </div>
+      <figure class="rev-card rv"><blockquote>Praised for cozy atmosphere and friendly service.</blockquote><figcaption>Summary of recent reviews · <a href="https://spinach.guide/venues/seed-cafe-227278/" target="_blank" rel="noopener">Spinach Guide</a></figcaption></figure>
+      <figure class="rev-card rv"><blockquote>The staff at Seed Cafe was wonderful. Friendly to locals and foreigners alike.</blockquote><figcaption>Yamu.lk review, 2019 · <a href="https://www.yamu.lk/kamu/seed-cafe/" target="_blank" rel="noopener">Read the article</a></figcaption></figure>
+      <figure class="rev-card tags rv"><blockquote>Good food. Good service. Good atmosphere.</blockquote><figcaption>Themes from recent reviews · Spinach Guide</figcaption></figure>
+    </div>
+    <p class="trust-note l">Quotes are short excerpts with their source. Individual Google reviews are not reproduced here.</p>
+  </div>
 </section>
 
 <!-- SISTER SPACES -->
@@ -188,11 +285,64 @@
         <div><dt>Hours</dt><dd>Open daily, 7:00 am – 7:00 pm<br><small>Lunch plates from 11:00 am. Confirm hours before visiting.</small></dd></div>
         <div><dt>Follow</dt><dd><a href="https://www.instagram.com/seedsrilanka/" target="_blank" rel="noopener">Instagram @seedsrilanka</a><br><a href="https://www.facebook.com/115439873222733" target="_blank" rel="noopener">Facebook · Seed Cafe</a></dd></div>
       </dl>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Seed+Cafe+60+Horton+Place+Colombo+7" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=6.911374,79.870465" target="_blank" rel="noopener">Get directions</a>
     </div>
     <div class="visit-media">
       <img class="v1" src="img/print.webp" alt="Seed poster: No hurry, no worry, 60 Horton Place Colombo 00700" width="601" height="800" loading="lazy" decoding="async">
       <img class="v2" src="img/coaster.webp" alt="A hand holding a blue Seed coaster with palm trees and a bicycle" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+<!-- LOCATION -->
+<section class="locate" id="locate" aria-labelledby="lTitle">
+  <div class="wrap">
+    <p class="eyebrow">Find us</p>
+    <h2 id="lTitle" class="split big">Inside a <em>heritage</em> house.</h2>
+    <div class="loc-grid">
+      <div class="map-card rv" id="mapCard">
+        <div class="map-art" aria-hidden="true">
+          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice"><rect width="600" height="420" fill="#2c0d1f"/><g fill="none" stroke="#5a2340" stroke-width="14" stroke-linecap="round"><path d="M-20 300 C150 270 250 210 420 190 S560 120 640 60"/><path d="M120 -20 C140 120 220 190 250 440"/><path d="M-20 120 L640 250"/><path d="M420 -20 L360 440"/></g><g fill="none" stroke="#7b3558" stroke-width="5"><path d="M60 -20 L180 440"/><path d="M-20 380 L640 330"/><path d="M520 -20 C500 100 560 200 620 260"/></g><g fill="#3a1a2c"><rect x="280" y="215" width="70" height="46" rx="6"/><rect x="450" y="250" width="60" height="50" rx="6"/><rect x="90" y="150" width="60" height="44" rx="6"/></g></svg>
+          <span class="pin"><i></i></span>
+        </div>
+        <div class="map-ui">
+          <b>Seed · Nº 60 Horton Place</b>
+          <span>Colombo 07 (Cinnamon Gardens)</span>
+          <button type="button" class="btn btn-sm" id="mapLoad">Load interactive map</button>
+        </div>
+      </div>
+      <div class="loc-side">
+        <div class="hours rv" id="hours" aria-label="Opening hours">
+          <div class="hours-head"><b>Opening hours</b><span class="open-now" id="openNow2"><i></i><b>Open daily</b></span></div>
+          <ul>
+            <li data-d="1"><span>Monday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="2"><span>Tuesday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="3"><span>Wednesday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="4"><span>Thursday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="5"><span>Friday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="6"><span>Saturday</span><span>7:00 am – 7:00 pm</span></li>
+            <li data-d="0"><span>Sunday</span><span>7:00 am – 7:00 pm</span></li>
+          </ul>
+          <small>Lunch plates from 11:00 am. Hours from Seed's latest posts; confirm before visiting. Colombo time.</small>
+        </div>
+        <div class="loc-actions rv">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=6.911374,79.870465" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-dark" href="https://www.instagram.com/seedsrilanka/" target="_blank" rel="noopener">Message on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="fTitle">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Good to know</p><h2 id="fTitle" class="big">Before you <em>visit</em>.</h2></div>
+    <div class="faq-list">
+      <details class="rv"><summary>What time does Seed open?</summary><p>Seed's latest posts say daily from 7:00 am to 7:00 pm, including holidays. Hours have changed during renovations, so check Instagram before a special trip.</p></details>
+      <details class="rv"><summary>Is brunch served all day?</summary><p>Yes. Brunch classics like the chilli crab croissant and golden folded eggs are served all day, and lunch plates start from 11:00 am.</p></details>
+      <details class="rv"><summary>Are there vegan options?</summary><p>Yes. Dishes such as the red pepper hummus toast are plant-based. Public directories also list a vegan menu; ask the team about ingredients and allergies.</p></details>
+      <details class="rv"><summary>Where exactly is it?</summary><p>No. 60, Horton Place, Colombo 07, inside a 150-year-old heritage house. Use the directions button to open your maps app.</p></details>
+      <details class="rv"><summary>Is this the official Seed website?</summary><p>No. This is an independent concept by Axiom Global, built from Seed's public Instagram feed to show what an animated, fast website could look like.</p></details>
     </div>
   </div>
 </section>
@@ -204,6 +354,8 @@
     <p>Concept website by Axiom Global. Photos and dishes are from the public @seedsrilanka feed and belong to Seed. Not affiliated with or endorsed by Seed. No trackers, no data collected.</p>
   </div>
 </footer>
+
+<nav class="dock" aria-label="Quick actions"><a href="#menu">Menu</a><a href="https://www.google.com/maps/dir/?api=1&destination=6.911374,79.870465" target="_blank" rel="noopener" class="go">Directions</a><a href="https://www.instagram.com/seedsrilanka/" target="_blank" rel="noopener">Instagram</a></nav>
 
 <dialog class="lb" id="lb" aria-label="Photo viewer"><button class="lb-x" aria-label="Close">×</button><img alt="" id="lbImg"></dialog>
 
