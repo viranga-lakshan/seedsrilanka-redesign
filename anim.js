@@ -217,7 +217,7 @@
   /* ---- v3: 3D fly-through (cards travel along Z; transform + opacity only) ---- */
   (function () {
     var tz = $$('.tz'); if (!tz.length) return;
-    var N = tz.length, GAP = 760, cap = $('.tn-cap'), ttl = $('.tn-title'), stage = $('.tn-stage'), pin = $('.tn-pin');
+    var N = tz.length, GAP = 480, cap = $('.tn-cap'), ttl = $('.tn-title'), stage = $('.tn-stage'), pin = $('.tn-pin');
     var cfg = tz.map(function (el) { return { el: el, x: +el.dataset.x, y: +el.dataset.y }; });
     gsap.set(ttl, { xPercent: -50, yPercent: -50 });
     /* depth cues: thin frames that fly past, and a progress line */
@@ -227,10 +227,10 @@
     var barb = bar.firstChild, num = document.createElement('div'); num.className = 'tn-num'; num.setAttribute('aria-hidden', 'true'); pin.appendChild(num);
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function place(p) {
-      var W = innerWidth, H = innerHeight, mob = W < 700, sx = W * (mob ? .5 : .66), sy = H * (mob ? .4 : .46), z0 = p * (N * GAP + 2000), best = 0, bd = 1e9;
+      var W = innerWidth, H = innerHeight, mob = W < 700, sx = W * (mob ? .5 : .66), sy = H * (mob ? .4 : .46), z0 = p * ((N - 1) * GAP + 550), best = 0, bd = 1e9;
       cfg.forEach(function (c, i) {
-        var z = -(i * GAP + 1500) + z0;
-        var o = clamp((z + 1550) / 520) * clamp(1 - (z - 40) / 360);
+        var z = -(i * GAP + 800) + z0;
+        var o = clamp((z + 2300) / 700) * clamp(1 - (z - 40) / 360) * clamp((p - .015) / .08);
         var side = c.x < 0 ? -1 : 1;
         c.el.style.opacity = o.toFixed(3);
         c.el.style.visibility = o < .01 ? 'hidden' : 'visible';
@@ -249,7 +249,7 @@
       var k2 = clamp(p / .1); gsap.set(ttl, { opacity: 1 - k2, scale: 1 + k2 * .35 });
     }
     place(0);
-    ScrollTrigger.create({ trigger: '.tn-pin', start: 'top top', end: function () { return '+=' + Math.round(innerHeight * 3.6); }, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+    ScrollTrigger.create({ trigger: '.tn-pin', start: 'top top', end: function () { return '+=' + Math.round(innerHeight * 3.2); }, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: function (s) { place(s.progress); }, onRefresh: function (s) { place(s.progress); } });
   })();
 
