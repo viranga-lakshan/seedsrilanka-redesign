@@ -217,22 +217,36 @@
   /* ---- v3: 3D fly-through (cards travel along Z; transform + opacity only) ---- */
   (function () {
     var tz = $$('.tz'); if (!tz.length) return;
-    var N = tz.length, GAP = 820, cap = $('.tn-cap'), ttl = $('.tn-title');
+    var N = tz.length, GAP = 760, cap = $('.tn-cap'), ttl = $('.tn-title'), stage = $('.tn-stage'), pin = $('.tn-pin');
     var cfg = tz.map(function (el) { return { el: el, x: +el.dataset.x, y: +el.dataset.y }; });
     gsap.set(ttl, { xPercent: -50, yPercent: -50 });
+    /* depth cues: thin frames that fly past, and a progress line */
+    var rings = [], R = 6;
+    for (var r = 0; r < R; r++) { var d = document.createElement('i'); d.className = 'tn-ring'; d.setAttribute('aria-hidden', 'true'); stage.insertBefore(d, stage.firstChild); rings.push(d); }
+    var bar = document.createElement('div'); bar.className = 'tn-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<b></b>'; pin.appendChild(bar);
+    var barb = bar.firstChild, num = document.createElement('div'); num.className = 'tn-num'; num.setAttribute('aria-hidden', 'true'); pin.appendChild(num);
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function place(p) {
-      var W = innerWidth, H = innerHeight, sx = W * (W < 700 ? .46 : .5), sy = H * .34, z0 = p * (N * GAP + 3300), best = 0, bd = 1e9;
+      var W = innerWidth, H = innerHeight, mob = W < 700, sx = W * (mob ? .5 : .66), sy = H * (mob ? .4 : .46), z0 = p * (N * GAP + 2000), best = 0, bd = 1e9;
       cfg.forEach(function (c, i) {
-        var z = -(i * GAP + 2500) + z0;
-        var o = clamp((z + 3300) / 1200) * clamp(1 - (z - 330) / 330);
+        var z = -(i * GAP + 1500) + z0;
+        var o = clamp((z + 1550) / 520) * clamp(1 - (z - 40) / 360);
+        var side = c.x < 0 ? -1 : 1;
         c.el.style.opacity = o.toFixed(3);
         c.el.style.visibility = o < .01 ? 'hidden' : 'visible';
-        c.el.style.transform = 'translate3d(' + (c.x * sx).toFixed(1) + 'px,' + (c.y * sy).toFixed(1) + 'px,' + z.toFixed(0) + 'px) translate(-50%,-50%)';
-        var d = Math.abs(z + 250); if (d < bd) { bd = d; best = i; }
+        c.el.style.transform = 'translate3d(' + (c.x * sx).toFixed(1) + 'px,' + (c.y * sy).toFixed(1) + 'px,' + z.toFixed(0) + 'px) rotateY(' + (-side * (mob ? 10 : 16)) + 'deg) translate(-50%,-50%)';
+        var dd = Math.abs(z + 420); if (dd < bd) { bd = dd; best = i; }
+      });
+      rings.forEach(function (el, k) {
+        var z = ((k * 560 + z0 * 1.15) % (R * 560)) - 2800;
+        var o = clamp((z + 2800) / 700) * clamp(1 - (z - 100) / 300) * .55;
+        el.style.opacity = o.toFixed(3);
+        el.style.transform = 'translate3d(-50%,-50%,' + z.toFixed(0) + 'px)';
       });
       Array.prototype.forEach.call(cap.children, function (s) { s.style.transform = 'translateY(' + (-30 * best) + 'px)'; });
-      var k = clamp(p / .1); gsap.set(ttl, { opacity: 1 - k, scale: 1 + k * .35 });
+      barb.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      num.textContent = ('0' + (best + 1)).slice(-2) + ' / ' + ('0' + N).slice(-2);
+      var k2 = clamp(p / .1); gsap.set(ttl, { opacity: 1 - k2, scale: 1 + k2 * .35 });
     }
     place(0);
     ScrollTrigger.create({ trigger: '.tn-pin', start: 'top top', end: function () { return '+=' + Math.round(innerHeight * 3.6); }, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,

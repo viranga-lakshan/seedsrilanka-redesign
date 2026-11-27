@@ -360,9 +360,14 @@ p{margin:0 0 1em}
 .tn-cap{display:none}
 .anim .tunnel .tn-pin{position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#3a0d25 0%,#12040c 70%)}
 .anim .tn-stage{display:block;position:absolute;inset:0;width:auto;margin:0;padding:0;perspective:800px;perspective-origin:50% 50%}
-.anim .tz{position:absolute;left:50%;top:50%;width:clamp(240px,30vw,460px);margin:0;will-change:transform,opacity;opacity:0;backface-visibility:hidden}
-.anim .tz.w{width:clamp(320px,42vw,640px)}
-.anim .tz img{box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.anim .tz{position:absolute;left:50%;top:50%;width:clamp(300px,29vw,480px);margin:0;will-change:transform,opacity;opacity:0;backface-visibility:hidden}
+.anim .tz.w{width:clamp(380px,38vw,640px)}
+.anim .tz img{box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(247,240,228,.14);border-radius:10px}
+.tn-ring{position:absolute;left:50%;top:50%;width:58vw;height:58vh;border:1px solid rgba(217,151,43,.5);border-radius:6px;opacity:0;will-change:transform,opacity;pointer-events:none}
+.tn-bar,.tn-num{display:none}
+.anim .tn-bar{display:block;position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:22px;height:2px;background:rgba(247,240,228,.18)}
+.tn-bar b{display:block;height:100%;background:var(--ochre);transform:scaleX(0);transform-origin:0 50%}
+.anim .tn-num{display:block;position:absolute;z-index:3;right:var(--gut);bottom:34px;font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--cream);opacity:.75}
 .anim .tn-title{display:block;position:absolute;z-index:3;left:50%;top:50%;text-align:center;width:min(92vw,900px);pointer-events:none;will-change:transform,opacity}
 .tn-title .eyebrow{color:var(--ochre)}.tn-title em{color:var(--ochre)}
 .tn-title .hint{display:block;margin-top:14px;color:var(--cream);opacity:.8}
@@ -371,5 +376,5 @@ p{margin:0 0 1em}
 @media (max-width:700px){
   .anim .tn-cap{bottom:92px}
   .tn-stage{grid-template-columns:1fr 1fr}
-  .anim .tz{width:58vw}.anim .tz.w{width:82vw}
+  .anim .tz{width:52vw}.anim .tz.w{width:70vw}.tn-ring{width:84vw;height:60vh}
 }
